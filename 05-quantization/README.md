@@ -8,12 +8,16 @@
 **Time**: 1–2 evening sessions.
 
 **Hardware notes**
-Framework Desktop can run quantized models via Ollama, llama.cpp, or vLLM/SGLang with ROCm. Cloud NVIDIA for TensorRT-LLM or higher-precision comparisons if desired.
+Framework Desktop can run quantized models via Ollama or llama.cpp (GGUF, Vulkan backend). vLLM or SGLang on ROCm 10.x can be tried, but Vulkan is the more stable single-user path. Cloud NVIDIA is the place for FP8 and TensorRT-LLM comparisons.
+
+**Practical note (December 2026)**
+**GGUF** remains the practical local format for Ollama and llama.cpp on AMD. **FP8** is the mature production choice on modern NVIDIA hardware (Hopper and later). For producing new weight-quantized checkpoints (AWQ, GPTQ, FP8, and similar), prefer **[llm-compressor](https://github.com/vllm-project/llm-compressor)** over older AutoAWQ tooling. AutoAWQ is deprecated; existing AWQ checkpoints still load, but do not start a new quantization from it. Use the current stable engine or official container and record the version. See the root README status note.
 
 **Primary sources**
 - AWQ and GPTQ papers
+- llm-compressor docs (preferred tool for new weight quantization)
 - vLLM / SGLang quantization docs
-- TensorRT-LLM calibration notes (optional)
+- TensorRT-LLM calibration notes (optional, NVIDIA)
 
 **Lab**
 1. Load the same mid-size model (e.g. 7B–13B) in at least two precisions.

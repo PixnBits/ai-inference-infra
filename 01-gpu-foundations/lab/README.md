@@ -6,9 +6,11 @@ This directory is for starter code or your own implementations.
 
 ### Triton (recommended for most people; works across vendors)
 
-Follow the official Triton matmul tutorial:
-https://triton-lang.org/main/getting-started/tutorials/02-fused-softmax.html
-(or the dedicated matmul example if present in the current docs).
+Follow the official Triton tutorials (current docs):
+
+- Matrix multiplication: https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html
+- Fused softmax (fusion, not matmul): https://triton-lang.org/main/getting-started/tutorials/02-fused-softmax.html
+- Index: https://triton-lang.org/main/getting-started/tutorials/index.html
 
 A minimal skeleton you can paste into a file:
 

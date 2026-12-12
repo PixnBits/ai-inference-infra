@@ -27,6 +27,16 @@ Progress is defined by reproducible experiments and the ability to explain the r
 - Later stages that require multi-node or very large models can use short-lived cloud spot instances. Each module will note the cheapest practical approach.
 - All labs should publish full hardware and software configuration with the results.
 
+## Status as of December 2026
+
+The concepts in modules 00–06 are unchanged: memory hierarchy, prefill versus decode arithmetic intensity, KV-cache dominance, PagedAttention, continuous and chunked batching, prefix caching, Triton fusion, and quantization trade-offs. What follows is a practical refresh. Modules 07–12 stay outlines.
+
+**Engines.** [SGLang v1.0](https://www.lmsys.org/blog/2026-12-04-sglang-v1/) (4 December 2026) ships a Rust router (`sgl-router`, replacing `sgl-model-gateway`) and hierarchical / radix KV improvements (HiCache and a unified radix cache). [vLLM 0.35.0](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) (8 December 2026) moves default images to Python 3.14, with ROCm 10.1, improved AMD monokernel paths on datacenter GPUs, and a set of security fixes. Continuous batching and PagedAttention-style KV management are now largely on by default in both engines. RadixAttention (SGLang) is the natural counterpart to PagedAttention for prefix-heavy workloads: paging avoids one contiguous KV allocation, and the radix tree shares prefixes across requests.
+
+**Framework Desktop / AMD.** For single-user measurement on a Ryzen AI / Strix Halo machine (unified memory), start with Ollama or llama.cpp and the Vulkan backend. ROCm 10.x is usable and worth a try, but it is currently less reliable than Vulkan for low-concurrency local work. Short-lived NVIDIA cloud instances remain the better place for Nsight, pure CUDA graphs, or full continuous-batching scale tests.
+
+Use the current stable release or the official container, and record the exact version you ran. Do not copy old install pins from earlier notes.
+
 ## Module outline
 
 | Stage | Module | Focus | Core? |
@@ -44,6 +54,8 @@ Progress is defined by reproducible experiments and the ability to explain the r
 | 10 | Orchestration & Scheduling | K8s GPU operators, Ray, Slurm, MIG, autoscaling, FinOps | Optional |
 | 11 | Gateways, Routing & Cost | SLOs, semantic routing, DCGM/OTel, cost-per-completed-task | Yes |
 | 12 | Public Teardowns | Reproducible benchmarks, Pareto curves, full disclosure | Yes |
+
+Modules 00–06 are populated. Stages 07–12 are still relevant as of December 2026 and remain outlines only.
 
 ## Repository structure
 
@@ -75,4 +87,4 @@ Content is provided for personal self-study. Individual labs and results remain 
 
 ---
 
-Start with `00-setup/` once it is populated, or jump to Stage 1 if your environment is already ready for CUDA/Nsight or Triton work.
+Start with `00-setup/`, or jump to Stage 1 if your environment is already ready for measurement (Vulkan / Ollama on AMD, or CUDA / Nsight / Triton on NVIDIA).

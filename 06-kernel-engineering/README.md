@@ -17,9 +17,16 @@ Stage 1 (GPU foundations) recommended.
 
 ## Primary sources
 
-- Triton tutorials (fused kernels, matmul)
+- Triton tutorials (current official docs):
+  - Index: https://triton-lang.org/main/getting-started/tutorials/index.html
+  - Fused softmax: https://triton-lang.org/main/getting-started/tutorials/02-fused-softmax.html
+  - Matrix multiplication: https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html
 - FlashAttention papers (for the attention case)
-- CUDA graphs documentation
+- CUDA graphs documentation (NVIDIA path)
+
+## Practical note (December 2026)
+
+Triton remains the recommended practical path for this module, and AMD support in current Triton has improved (the official matmul tutorial includes a HIP / rocBLAS comparison path). On a Framework Desktop, Triton goes through ROCm/HIP, not the Vulkan backend used for Ollama and llama.cpp. If that ROCm stack is flaky, run this lab on a short-lived NVIDIA instance. Nsight and CUDA graphs still want NVIDIA hardware. Use the current Triton release and the tutorial URLs above. Do not pin an old Triton version from an earlier note.
 
 ## Lab: Fused kernel vs PyTorch
 

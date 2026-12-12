@@ -23,6 +23,10 @@ By the end of this module you can:
 - vLLM / SGLang docs on prefix caching and KV offloading.
 - Recent notes on persistent or NVMe-backed KV caches for long-lived sessions.
 
+## Practical note (December 2026)
+
+Hierarchical and radix-style prefix caching have matured (SGLang RadixAttention, HiCache, and the unified radix cache in v1.0; vLLM’s prefix cache alongside them), and KV offload options beyond GPU memory are more real than they were in early 2026. That does not change this lab. The goal is still a measured TTFT or latency reduction from shared prefixes, with the config recorded. Use the current stable engine. See the root README status note rather than an old flag list.
+
 ## Lab: Measure prefix-caching benefit (or build a simple routing proxy)
 
 1. Using vLLM, SGLang, or a simple custom setup, send multiple requests that share an identical long system prompt or prefix.
